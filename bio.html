@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bio · Vincent Thokozani Gonondo</title>
+<meta name="description" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Libre+Baskerville&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="site-title" href="index.html">Vincent Thokozani Gonondo</a>
+<nav class="site-nav"><ul><li><a href="index.html">Home</a></li><li><a href="projects.html">Projects</a></li><li><a href="bio.html" class=active>Bio</a></li><li><a href="cv.html">CV</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+</div></header>
+<main class="wrap">
+<div class="page-head"><h1>Bio</h1></div>
+<div class="two-col">
+<div><img class="portrait" src="assets/img/vincent.jpg" alt="Portrait of Vincent Thokozani Gonondo"></div>
+<div class="text">
+<p>I’m Vincent Thokozani Gonondo, a Malawian student of Statistics and Data Science at Suleyman Demirel University (SDU) in Almaty, Kazakhstan, expected to graduate in summer 2028. I came to SDU on a fully funded scholarship, awarded after I placed second of nearly 100 participants in the ISPT Olympiad in Blantyre, Malawi.</p>
+<p>In 2026 I worked as a data analyst intern at Spaced Education in Almaty, where I built daily, weekly and monthly active-user metrics from PostgreSQL product data, analysed retention and lesson completion, and presented the findings to the development team in Power BI. I also completed Mastercard Advisors’ Test &amp; Learn job simulation, designing a controlled promotion experiment and presenting recommendations to non-technical stakeholders.</p>
+<p>I enjoy analytical work: framing a precise question, cleaning real data and choosing a model I can explain and defend. I want to apply experimentation and analytics to business problems, especially in logistics and operations.</p>
+<p>Before university I was elected vice president of my high school’s student body, where I co-led a six-member council and won permission for the whole school to use electronic devices for study.</p>
+<p>I speak English (C2), Chichewa (C1), Russian (A2) and Turkish (A2). Outside data, I enjoy swimming, reading and football.</p>
+<p><a class="learn-more" href="cv.html">View my CV</a> &nbsp;·&nbsp; <a class="learn-more" href="contact.html">Get in touch</a></p>
+</div></div>
+</main>
+<footer><div class="wrap">© 2026 Vincent Thokozani Gonondo · <a href="mailto:vincent.gonondo2@gmail.com">vincent.gonondo2@gmail.com</a> · <a href="https://www.linkedin.com/in/vincent-thokozani-gonondo-5b2a883b7/">LinkedIn</a> · <a id="repo-link" href="https://github.com">Source on GitHub</a></div></footer>
+<script>
+// On GitHub Pages, point "View code" links at the notebook on github.com.
+(function () {
+  var m = location.hostname.match(/^([^.]+)\.github\.io$/);
+  if (!m) return;
+  var user = m[1];
+  var seg = location.pathname.split('/').filter(Boolean);
+  var repo = (seg.length && !/\.html$/.test(seg[0]) && seg[0] !== 'projects') ? seg[0] : user + '.github.io';
+  document.querySelectorAll('a[data-gh]').forEach(function (a) {
+    a.href = 'https://github.com/' + user + '/' + repo + '/blob/main/' + a.getAttribute('data-gh');
+  });
+  var r = document.getElementById('repo-link');
+  if (r) r.href = 'https://github.com/' + user + '/' + repo;
+})();
+</script>
+</body>
+</html>

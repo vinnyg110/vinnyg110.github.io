@@ -5,30 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What Predicts Diabetes Progression? Linear, Ridge and Lasso Regression · Vincent Thokozani Gonondo</title>
 <meta name="description" content="Which baseline measurements predict how far diabetes progresses in a year, and can we trust the coefficients?">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Libre+Baskerville&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
-<nav class="nav"><div class="wrap">
-<a class="brand" href="../index.html">Vincent Thokozani Gonondo</a>
-<ul>
-<li><a href="../index.html#about">About</a></li>
-<li class="hide-sm"><a href="../index.html#skills">Skills</a></li>
-<li><a href="../index.html#projects">Projects</a></li>
-<li><a href="../index.html#contact">Contact</a></li>
-</ul>
-</div></nav>
-<header class="project-hero"><div class="wrap">
-<a class="back" href="../index.html#projects">← All projects</a>
-<div class="tags" style="margin-top:18px"><span>Linear regression</span><span>Multicollinearity</span><span>Ridge</span><span>Lasso</span><span>Cross-validation</span></div>
-<h1>What Predicts Diabetes Progression? Linear, Ridge and Lasso Regression</h1>
-<p>Which baseline measurements predict how far diabetes progresses in a year, and can we trust the coefficients?</p>
-<div class="actions">
-<a class="btn primary" data-gh="diabetes-progression/diabetes_progression.ipynb" href="../diabetes-progression/diabetes_progression.ipynb">View the code (notebook)</a>
-<a class="btn ghost" href="../diabetes-progression/diabetes.csv">Download the data: diabetes.csv (31 KB)</a>
-</div>
+<header class="site-header"><div class="wrap">
+<a class="site-title" href="../index.html">Vincent Thokozani Gonondo</a>
+<nav class="site-nav"><ul><li><a href="../index.html">Home</a></li><li><a href="../projects.html" class=active>Projects</a></li><li><a href="../bio.html">Bio</a></li><li><a href="../cv.html">CV</a></li><li><a href="../contact.html">Contact</a></li></ul></nav>
 </div></header>
 <main class="wrap">
+<a class="back" href="../projects.html">← All projects</a>
+<div class="page-head" style="margin-top:20px;margin-bottom:0;border-bottom:none;padding-bottom:0">
+<p class="muted" style="font-size:0.88rem;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:12px">Independent project · 2026</p>
+<h1>What Predicts Diabetes Progression? Linear, Ridge and Lasso Regression</h1>
+<p>Which baseline measurements predict how far diabetes progresses in a year, and can we trust the coefficients?</p>
+<div class="links" style="margin-top:20px"><a data-gh="diabetes-progression/diabetes_progression.ipynb" href="../diabetes-progression/diabetes_progression.ipynb">View the code (notebook)</a><a href="../diabetes-progression/diabetes.csv">Download the data: diabetes.csv (31 KB)</a></div>
+</div>
 <div class="facts"><div class="fact"><b>0.45</b><span>test R² (all three models)</span></div><div class="fact"><b>55</b><span>highest variance inflation factor</span></div><div class="fact"><b>−25%</b><span>coefficient spread with Ridge/Lasso</span></div><div class="fact"><b>9 of 10</b><span>features kept by Lasso</span></div></div>
 <div class="content">
 <section><h2><span class="n">1</span>Question</h2><p>One year after a baseline check-up, how far has a patient’s diabetes progressed, and which baseline measurements predict it? Several blood measurements are strongly correlated, so I also asked whether ordinary least squares gives trustworthy coefficients, or whether Ridge and Lasso do better.</p></section>
@@ -45,10 +37,10 @@
 <section><h2><span class="n">4</span>Main result</h2><p>All three models predict equally well on new patients (<b>test R² ≈ 0.45</b>, error ≈ 54 points on a scale with standard deviation 77). <b>BMI, blood pressure and log triglycerides</b> are the strongest predictors. The cholesterol measures have variance inflation factors up to 55, so OLS gives them large coefficients of opposite sign. Ridge and Lasso shrink these coefficients, cut their bootstrap spread by about a quarter, and Lasso drops HDL completely.</p>
 <figure><img src="../assets/img/diabetes.png" alt="Coefficients of the three models, in progression points per one standard deviation of each feature." loading="lazy"><figcaption>Coefficients of the three models, in progression points per one standard deviation of each feature.</figcaption></figure><figure class=""><img src="../assets/img/diabetes-residuals.png" alt="OLS residual checks: no clear pattern against the fitted values (left) and close to normal in the Q-Q plot (right), so a linear model is reasonable." loading="lazy"><figcaption>OLS residual checks: no clear pattern against the fitted values (left) and close to normal in the Q-Q plot (right), so a linear model is reasonable.</figcaption></figure></section>
 <section><h2><span class="n">5</span>What I learned</h2><div class="learned"><p>Regularization is not only about accuracy: here all three models predict the same, and the value of Ridge and Lasso is in more stable, more interpretable coefficients. A high VIF is a warning to read individual coefficients carefully even when the predictions look fine.</p></div></section>
-<p style="font-size:0.9rem">Independent project, building on the Ridge regression practice in SDS 307 Modern Regression Analysis. Individual work.</p>
+<p class="muted" style="font-size:0.9rem">Independent project, building on the Ridge regression practice in SDS 307 Modern Regression Analysis. Individual work.</p>
 </div>
 </main>
-<footer><div class="wrap">© 2026 Vincent Thokozani Gonondo · Built with HTML and CSS, hosted on GitHub Pages · <a id="repo-link" href="https://github.com">Source on GitHub</a></div></footer>
+<footer><div class="wrap">© 2026 Vincent Thokozani Gonondo · <a href="mailto:vincent.gonondo2@gmail.com">vincent.gonondo2@gmail.com</a> · <a href="https://www.linkedin.com/in/vincent-thokozani-gonondo-5b2a883b7/">LinkedIn</a> · <a id="repo-link" href="https://github.com">Source on GitHub</a></div></footer>
 <script>
 // On GitHub Pages, point "View code" links at the notebook on github.com.
 (function () {

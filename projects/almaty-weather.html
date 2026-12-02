@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Predicting Hourly Temperature in Almaty with Regression · Vincent Thokozani Gonondo</title>
+<meta name="description" content="Building my own weather dataset from a public API and modelling Almaty’s hourly air temperature with linear, polynomial and time-cycle regression.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Libre+Baskerville&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="site-title" href="../index.html">Vincent Thokozani Gonondo</a>
+<nav class="site-nav"><ul><li><a href="../index.html">Home</a></li><li><a href="../projects.html" class=active>Projects</a></li><li><a href="../bio.html">Bio</a></li><li><a href="../cv.html">CV</a></li><li><a href="../contact.html">Contact</a></li></ul></nav>
+</div></header>
+<main class="wrap">
+<a class="back" href="../projects.html">← All projects</a>
+<div class="page-head" style="margin-top:20px;margin-bottom:0;border-bottom:none;padding-bottom:0">
+<p class="muted" style="font-size:0.88rem;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:12px">Independent project · 2026</p>
+<h1>Predicting Hourly Temperature in Almaty with Regression</h1>
+<p>Building my own weather dataset from a public API and modelling Almaty’s hourly air temperature with linear, polynomial and time-cycle regression.</p>
+<div class="links" style="margin-top:20px"><a data-gh="almaty-weather/03_modeling.ipynb" href="../almaty-weather/03_modeling.ipynb">View the code (notebook)</a><a data-gh="almaty-weather/01_data_collection.ipynb" href="../almaty-weather/01_data_collection.ipynb">Data collection notebook</a><a data-gh="almaty-weather/02_cleaning_eda.ipynb" href="../almaty-weather/02_cleaning_eda.ipynb">Cleaning and EDA notebook</a><a href="../almaty-weather/almaty_weather_cleaned_2024_2025.csv">Download the data: cleaned CSV (3.8 MB)</a></div>
+</div>
+<div class="facts"><div class="fact"><b>0.950</b><span>test R² of the final model</span></div><div class="fact"><b>1.84 °C</b><span>mean absolute error</span></div><div class="fact"><b>17,544</b><span>hourly records I collected</span></div><div class="fact"><b>3.02 → 2.30 °C</b><span>test RMSE, first to final model</span></div></div>
+<div class="content">
+<section><h2><span class="n">1</span>Question</h2><p>How well can hourly air temperature in Almaty be estimated from other weather measurements taken at the same hour, and how much do non-linear terms and daily and yearly cycles add?</p></section>
+<section><h2><span class="n">2</span>Data</h2><ul>
+<li><b>Source:</b> collected by me from the <a href="https://open-meteo.com/en/docs/historical-weather-api">Open-Meteo Historical Weather API</a> with Python <code>requests</code>, for Almaty (43.24° N, 76.89° E), 1 January 2024 to 31 December 2025, Almaty time.</li>
+<li><b>One row</b> is one hour.</li>
+<li><b>Size:</b> 17,544 rows and 27 columns: the timestamp plus 26 variables, including air temperature at 2 m, humidity, pressure, precipitation, snow, cloud cover, wind, and soil temperature and moisture at four depths. No missing values.</li>
+</ul><figure class=""><img src="../assets/img/weather-timeseries.png" alt="Hourly temperature in Almaty, 2024–2025: a strong yearly cycle with large daily swings." loading="lazy"><figcaption>Hourly temperature in Almaty, 2024–2025: a strong yearly cycle with large daily swings.</figcaption></figure><figure class="narrow"><img src="../assets/img/weather-correlation.png" alt="Correlations between air temperature and the 10 variables most related to it; soil temperature at 0–7 cm is the strongest (r = 0.96)." loading="lazy"><figcaption>Correlations between air temperature and the 10 variables most related to it; soil temperature at 0–7 cm is the strongest (r = 0.96).</figcaption></figure></section>
+<section><h2><span class="n">3</span>Method</h2><ul>
+<li><b>Data collection:</b> one request to the Open-Meteo API for 26 hourly variables; the JSON response turned into a pandas table and saved as a raw CSV.</li>
+<li><b>Cleaning and exploration:</b> parsed timestamps, added time features, and explored distributions, monthly patterns and correlations to choose predictors.</li>
+<li><b>Chronological split:</b> the first 80% of hours (Jan 2024 – 7 Aug 2025, 14,035 hours) for training and the last 20% (to 31 Dec 2025, 3,509 hours) for testing, so the model is always tested on later data than it learned from.</li>
+<li><b>Four OLS models</b> (statsmodels), each adding one idea: (1) simple linear regression on soil temperature at 0–7 cm; (2) multiple regression adding humidity, pressure, wind speed and cloud cover, with variance inflation factors (all below 4) to check multicollinearity; (3) a squared soil-temperature term for curvature; (4) sine and cosine terms for the daily and yearly cycles.</li>
+<li><b>Evaluation</b> on the test period with MAE, RMSE, R² and median absolute error, plus residual diagnostics.</li>
+</ul></section>
+<section><h2><span class="n">4</span>Main result</h2><p>Every step improves the model on unseen data. Soil temperature alone already explains 91% of the variation (test RMSE 3.02 °C); the final model, with five weather predictors, a squared term and daily and yearly cycles, reaches <b>test R² 0.950, MAE 1.84 °C and RMSE 2.30 °C</b>, and half of its errors are below 1.6 °C. It follows the daily rise and fall closely but tends to overshoot some afternoon peaks.</p>
+<figure><img src="../assets/img/weather-models.png" alt="Left: test error of the four models. Right: actual and predicted hourly temperature for two weeks of the test period." loading="lazy"><figcaption>Left: test error of the four models. Right: actual and predicted hourly temperature for two weeks of the test period.</figcaption></figure><figure class=""><img src="../assets/img/weather-residuals.png" alt="Residual diagnostics of the multiple regression on the training data: residuals against fitted values, their distribution, a normal Q-Q plot and residuals over time." loading="lazy"><figcaption>Residual diagnostics of the multiple regression on the training data: residuals against fitted values, their distribution, a normal Q-Q plot and residuals over time.</figcaption></figure></section>
+<section><h2><span class="n">5</span>What I learned</h2><div class="learned"><p>Collecting my own data showed me how much work comes before modelling. I also learned to split time-series data chronologically instead of at random, so the test really is “the future”, and that adding structure step by step (more predictors, a curved term, daily and yearly cycles) makes it clear what each idea is worth. The model estimates temperature from measurements taken at the same hour; forecasting ahead would need only past values as predictors, which is my next step.</p></div></section>
+<p class="muted" style="font-size:0.9rem">Independent project. Individual work. Weather data by Open-Meteo.com (CC BY 4.0).</p>
+</div>
+</main>
+<footer><div class="wrap">© 2026 Vincent Thokozani Gonondo · <a href="mailto:vincent.gonondo2@gmail.com">vincent.gonondo2@gmail.com</a> · <a href="https://www.linkedin.com/in/vincent-thokozani-gonondo-5b2a883b7/">LinkedIn</a> · <a id="repo-link" href="https://github.com">Source on GitHub</a></div></footer>
+<script>
+// On GitHub Pages, point "View code" links at the notebook on github.com.
+(function () {
+  var m = location.hostname.match(/^([^.]+)\.github\.io$/);
+  if (!m) return;
+  var user = m[1];
+  var seg = location.pathname.split('/').filter(Boolean);
+  var repo = (seg.length && !/\.html$/.test(seg[0]) && seg[0] !== 'projects') ? seg[0] : user + '.github.io';
+  document.querySelectorAll('a[data-gh]').forEach(function (a) {
+    a.href = 'https://github.com/' + user + '/' + repo + '/blob/main/' + a.getAttribute('data-gh');
+  });
+  var r = document.getElementById('repo-link');
+  if (r) r.href = 'https://github.com/' + user + '/' + repo;
+})();
+</script>
+</body>
+</html>

@@ -5,30 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Predicting Flight Delays with Logistic Regression · Vincent Thokozani Gonondo</title>
 <meta name="description" content="Can we tell whether a US flight will be delayed using only its schedule?">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Libre+Baskerville&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
-<nav class="nav"><div class="wrap">
-<a class="brand" href="../index.html">Vincent Thokozani Gonondo</a>
-<ul>
-<li><a href="../index.html#about">About</a></li>
-<li class="hide-sm"><a href="../index.html#skills">Skills</a></li>
-<li><a href="../index.html#projects">Projects</a></li>
-<li><a href="../index.html#contact">Contact</a></li>
-</ul>
-</div></nav>
-<header class="project-hero"><div class="wrap">
-<a class="back" href="../index.html#projects">← All projects</a>
-<div class="tags" style="margin-top:18px"><span>Logistic regression</span><span>Odds ratios</span><span>L2 regularization</span><span>539k rows</span></div>
-<h1>Predicting Flight Delays with Logistic Regression</h1>
-<p>Can we tell whether a US flight will be delayed using only its schedule?</p>
-<div class="actions">
-<a class="btn primary" data-gh="flight-delays/flight_delays.ipynb" href="../flight-delays/flight_delays.ipynb">View the code (notebook)</a>
-<a class="btn ghost" href="../flight-delays/airlines.csv">Download the data: airlines.csv (15 MB)</a>
-</div>
+<header class="site-header"><div class="wrap">
+<a class="site-title" href="../index.html">Vincent Thokozani Gonondo</a>
+<nav class="site-nav"><ul><li><a href="../index.html">Home</a></li><li><a href="../projects.html" class=active>Projects</a></li><li><a href="../bio.html">Bio</a></li><li><a href="../cv.html">CV</a></li><li><a href="../contact.html">Contact</a></li></ul></nav>
 </div></header>
 <main class="wrap">
+<a class="back" href="../projects.html">← All projects</a>
+<div class="page-head" style="margin-top:20px;margin-bottom:0;border-bottom:none;padding-bottom:0">
+<p class="muted" style="font-size:0.88rem;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:12px">Course project · SDS 307 Modern Regression Analysis · 2026</p>
+<h1>Predicting Flight Delays with Logistic Regression</h1>
+<p>Can we tell whether a US flight will be delayed using only its schedule?</p>
+<div class="links" style="margin-top:20px"><a data-gh="flight-delays/flight_delays.ipynb" href="../flight-delays/flight_delays.ipynb">View the code (notebook)</a><a href="../flight-delays/airlines.csv">Download the data: airlines.csv (15 MB)</a></div>
+</div>
 <div class="facts"><div class="fact"><b>63.9%</b><span>test accuracy (baseline 55.5%)</span></div><div class="fact"><b>0.686</b><span>ROC AUC</span></div><div class="fact"><b>+7%</b><span>odds of delay per hour later</span></div><div class="fact"><b>4×</b><span>odds for Southwest vs. reference airline</span></div></div>
 <div class="content">
 <section><h2><span class="n">1</span>Question</h2><p>Using only what is known when a flight is scheduled (airline, departure and arrival airport, day of the week, departure time and flight length), can we predict whether it will be delayed, and which of these factors matter most?</p></section>
@@ -47,10 +39,10 @@
 <section><h2><span class="n">4</span>Main result</h2><p>The full model is right on <b>63.9%</b> of test flights, against 55.5% for always predicting “not delayed” (ROC AUC 0.686). <b>Airline and departure time matter most:</b> each hour later raises the odds of delay by about 7%, and Southwest flights have 4 times the odds of the reference airline. Lowering the threshold to 0.4 catches 69% of delays instead of 47%, for 1.6 points of accuracy. With 377,000 training flights, regularization changes almost nothing.</p>
 <figure><img src="../assets/img/flight-delays.png" alt="Odds ratios from the full model, each holding all other features fixed (log scale; above 1 = more likely to be delayed)." loading="lazy"><figcaption>Odds ratios from the full model, each holding all other features fixed (log scale; above 1 = more likely to be delayed).</figcaption></figure><figure class="narrow"><img src="../assets/img/flight-delays-confusion.png" alt="Confusion matrix of the full model on 161,814 test flights (threshold 0.5): most errors are delayed flights predicted as on time." loading="lazy"><figcaption>Confusion matrix of the full model on 161,814 test flights (threshold 0.5): most errors are delayed flights predicted as on time.</figcaption></figure><figure class=""><img src="../assets/img/flight-delays-penalty.png" alt="Test accuracy (blue) and mean coefficient size (orange) across L2 penalty strengths: the penalty only matters for C below about 0.001." loading="lazy"><figcaption>Test accuracy (blue) and mean coefficient size (orange) across L2 penalty strengths: the penalty only matters for C below about 0.001.</figcaption></figure></section>
 <section><h2><span class="n">5</span>What I learned</h2><div class="learned"><p>With hundreds of thousands of rows, the penalty is almost irrelevant and every effect is “significant”, so the size of an effect matters more than its p-value. A modest accuracy often points to missing information (weather, the aircraft’s previous flight) rather than a bad model. I also learned to check rows that look like duplicates before deleting them.</p></div></section>
-<p style="font-size:0.9rem">Course project: Homework 2, SDS 307 Modern Regression Analysis, SDU University, improved after feedback. Individual work.</p>
+<p class="muted" style="font-size:0.9rem">Course project: Homework 2, SDS 307 Modern Regression Analysis, SDU University, improved after feedback. Individual work.</p>
 </div>
 </main>
-<footer><div class="wrap">© 2026 Vincent Thokozani Gonondo · Built with HTML and CSS, hosted on GitHub Pages · <a id="repo-link" href="https://github.com">Source on GitHub</a></div></footer>
+<footer><div class="wrap">© 2026 Vincent Thokozani Gonondo · <a href="mailto:vincent.gonondo2@gmail.com">vincent.gonondo2@gmail.com</a> · <a href="https://www.linkedin.com/in/vincent-thokozani-gonondo-5b2a883b7/">LinkedIn</a> · <a id="repo-link" href="https://github.com">Source on GitHub</a></div></footer>
 <script>
 // On GitHub Pages, point "View code" links at the notebook on github.com.
 (function () {

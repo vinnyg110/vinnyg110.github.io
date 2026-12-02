@@ -3,86 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vincent Thokozani Gonondo · Data Science Portfolio</title>
-<meta name="description" content="Data science portfolio of Vincent Thokozani Gonondo: regression projects in Python.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<title>Vincent Thokozani Gonondo</title>
+<meta name="description" content="Personal website and data science portfolio of Vincent Thokozani Gonondo.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Libre+Baskerville&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<nav class="nav"><div class="wrap">
-<a class="brand" href="index.html">Vincent Thokozani Gonondo</a>
-<ul>
-<li><a href="index.html#about">About</a></li>
-<li class="hide-sm"><a href="index.html#skills">Skills</a></li>
-<li><a href="index.html#projects">Projects</a></li>
-<li><a href="index.html#contact">Contact</a></li>
-</ul>
-</div></nav>
-<header class="hero"><div class="wrap">
-<p class="eyebrow">Data Science Portfolio</p>
-<h1>Vincent Thokozani Gonondo</h1>
-<p>Statistics and Data Science student who turns real-world data into clear, defensible answers with regression models.</p>
-<div class="actions"><a class="btn primary" href="#projects">See my projects</a><a class="btn ghost" href="#contact">Contact me</a></div>
+<header class="site-header"><div class="wrap">
+<a class="site-title" href="index.html">Vincent Thokozani Gonondo</a>
+<nav class="site-nav"><ul><li><a href="index.html" class=active>Home</a></li><li><a href="projects.html">Projects</a></li><li><a href="bio.html">Bio</a></li><li><a href="cv.html">CV</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
 </div></header>
-
-<main>
-<section class="block" id="about"><div class="wrap">
-<p class="eyebrow">About me</p>
-<h2>Hello, I’m Vincent</h2>
-<p style="max-width:760px">I’m a third-year Statistics and Data Science student at SDU University in Almaty, Kazakhstan. I enjoy analytical work: framing a precise question, cleaning real data, and choosing a model I can explain and defend. I’m especially interested in logistics and operations, where better predictions save time and money.</p>
-</div></section>
-
-<section class="block" id="skills"><div class="wrap">
-<p class="eyebrow">Skills</p>
-<h2>What I work with</h2>
-<div class="skill-groups">
-<div><h3>Programming</h3><ul class="chips"><li>Python</li><li>pandas</li><li>NumPy</li><li>scikit-learn</li><li>SciPy</li><li>Jupyter</li><li>Git &amp; GitHub</li></ul></div>
-<div><h3>Statistics &amp; modelling</h3><ul class="chips"><li>Linear regression</li><li>Logistic regression</li><li>Ridge &amp; Lasso</li><li>Hypothesis tests</li><li>Cross-validation</li><li>Bootstrap</li></ul></div>
-<div><h3>Communication</h3><ul class="chips"><li>Data visualization (matplotlib)</li><li>Technical reports (LaTeX)</li><li>Presentations</li><li>English</li><li class="placeholder">[other languages]</li></ul></div>
-</div>
-</div></section>
-
-<section class="block" id="projects"><div class="wrap">
-<p class="eyebrow">Projects</p>
-<h2>Selected work</h2>
-<p>Each project has a question, the data, the method, the main result and what I learned, with code that runs from top to bottom.</p>
-<div class="cards">
-<a class="card" href="projects/flight-delays.html">
-<img src="assets/img/flight-delays.png" alt="Key plot: Odds ratios from the full model, each holding all other features fixed (log scale; above 1 = more likely to be delayed)." loading="lazy">
-<div class="body"><div class="tags"><span>Logistic regression</span><span>Odds ratios</span><span>L2 regularization</span></div><h3>Predicting Flight Delays with Logistic Regression</h3>
-<p>Can we tell whether a US flight will be delayed using only its schedule?</p><span class="more">Read the project →</span></div></a>
-<a class="card" href="projects/diabetes.html">
-<img src="assets/img/diabetes.png" alt="Key plot: Coefficients of the three models, in progression points per one standard deviation of each feature." loading="lazy">
-<div class="body"><div class="tags"><span>Linear regression</span><span>Multicollinearity</span><span>Ridge</span></div><h3>What Predicts Diabetes Progression? Linear, Ridge and Lasso Regression</h3>
-<p>Which baseline measurements predict how far diabetes progresses in a year, and can we trust the coefficients?</p><span class="more">Read the project →</span></div></a>
-<a class="card" href="projects/breast-cancer.html">
-<img src="assets/img/breast-cancer.png" alt="Key plot: L1 coefficient path: features enter the model one by one as the penalty weakens; the dashed line marks C chosen by cross-validation." loading="lazy">
-<div class="body"><div class="tags"><span>Logistic regression</span><span>L1 / L2 penalties</span><span>Feature selection</span></div><h3>Diagnosing Breast Tumours with Penalized Logistic Regression</h3>
-<p>Can cell measurements from a biopsy image separate malignant from benign tumours, and which ones matter?</p><span class="more">Read the project →</span></div></a>
-</div>
-</div></section>
-
-<section class="block" id="experience"><div class="wrap">
-<p class="eyebrow">Experience &amp; achievements</p>
-<h2>Experience, achievements and certifications</h2>
-<ul class="timeline">
-<li><div class="when">2024 – present</div><b>BSc Statistics and Data Science</b>, SDU University, Almaty<br><span style="color:var(--soft)">Courses include Modern Regression Analysis, Machine Learning and Ethics of Data Science.</span></li>
-<li><div class="when"><span class="placeholder">[dates]</span></div><b><span class="placeholder">[Job, internship or volunteer role]</span></b>, <span class="placeholder">[organization]</span><br><span style="color:var(--soft)"><span class="placeholder">[one line on what you did]</span></span></li>
-<li><div class="when"><span class="placeholder">[year]</span></div><b><span class="placeholder">[Certification or award, e.g. a course certificate or competition]</span></b></li>
-</ul>
-</div></section>
-
-<section class="block" id="contact" style="border-bottom:none"><div class="wrap">
-<p class="eyebrow">Contact</p>
-<h2>Let’s talk</h2>
-<p>I’m open to internships and junior roles in data analysis and logistics.</p>
-<div class="actions" style="display:flex;gap:12px;flex-wrap:wrap">
-<a class="btn primary" href="mailto:YOUR_EMAIL@example.com">Email: <span class="placeholder" style="color:var(--ink)">[your email]</span></a>
-<a class="btn light" href="https://www.linkedin.com/in/YOUR_LINKEDIN">LinkedIn: <span class="placeholder">[your profile]</span></a>
-</div>
-</div></section>
+<main class="wrap">
+<div class="home-grid">
+<div><img class="portrait" src="assets/img/vincent.jpg" alt="Portrait of Vincent Thokozani Gonondo"></div>
+<div>
+<h1>Vincent Thokozani Gonondo</h1>
+<p class="intro">I’m a Statistics and Data Science student at Suleyman Demirel University in Almaty, Kazakhstan, and a former data analyst intern. I work with Python, SQL, Power BI and regression models to turn real-world data into clear, defensible answers, and I’m especially interested in experimentation, analytics and logistics.</p>
+<p>This site collects my data science projects: each one states a question, the data, the method, the main result and what I learned, with code that runs from top to bottom.</p>
+<p><a class="learn-more" href="bio.html">Learn More</a> &nbsp;·&nbsp; <a class="learn-more" href="projects.html">See the Projects</a></p>
+</div></div>
 </main>
-<footer><div class="wrap">© 2026 Vincent Thokozani Gonondo · Built with HTML and CSS, hosted on GitHub Pages · <a id="repo-link" href="https://github.com">Source on GitHub</a></div></footer>
+<footer><div class="wrap">© 2026 Vincent Thokozani Gonondo · <a href="mailto:vincent.gonondo2@gmail.com">vincent.gonondo2@gmail.com</a> · <a href="https://www.linkedin.com/in/vincent-thokozani-gonondo-5b2a883b7/">LinkedIn</a> · <a id="repo-link" href="https://github.com">Source on GitHub</a></div></footer>
 <script>
 // On GitHub Pages, point "View code" links at the notebook on github.com.
 (function () {

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects · Vincent Thokozani Gonondo</title>
+<meta name="description" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Libre+Baskerville&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="site-title" href="index.html">Vincent Thokozani Gonondo</a>
+<nav class="site-nav"><ul><li><a href="index.html">Home</a></li><li><a href="projects.html" class=active>Projects</a></li><li><a href="bio.html">Bio</a></li><li><a href="cv.html">CV</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+</div></header>
+<main class="wrap">
+<div class="page-head"><h1>Projects</h1>
+<p>Regression and data analysis projects in Python. Each project page covers the question, the data, the method, the main result and what I learned.</p></div>
+<article class="project">
+<p class="meta">Course project · SDS 307 Modern Regression Analysis · 2026</p>
+<h2><a href="projects/flight-delays.html" style="text-decoration:none">Predicting Flight Delays with Logistic Regression</a></h2>
+<div class="text"><p>Using 539,000 US domestic flights, I asked whether a flight’s schedule alone can predict a delay. A logistic regression reaches 63.9% accuracy against a 55.5% baseline: each hour later in the day raises the odds of delay by about 7%, and the airline matters most.</p></div>
+<a class="shot" href="projects/flight-delays.html" style="display:block"><img src="assets/img/flight-delays.png" alt="Odds ratios from the full model, each holding all other features fixed (log scale; above 1 = more likely to be delayed)." loading="lazy"></a>
+<div class="links"><a href="projects/flight-delays.html">Read the project →</a><a data-gh="flight-delays/flight_delays.ipynb" href="flight-delays/flight_delays.ipynb">Code</a><a href="flight-delays/airlines.csv">Data</a></div>
+</article>
+<article class="project">
+<p class="meta">Independent project · 2026</p>
+<h2><a href="projects/almaty-weather.html" style="text-decoration:none">Predicting Hourly Temperature in Almaty with Regression</a></h2>
+<div class="text"><p>I collected two years of hourly Almaty weather (17,544 hours, 26 variables) from the Open-Meteo API, cleaned and explored it, and built four regression models with a chronological train/test split. The final model, with weather predictors, a squared term and daily and yearly cycles, estimates air temperature with test R² 0.950 and a mean error of 1.84 °C.</p></div>
+<a class="shot" href="projects/almaty-weather.html" style="display:block"><img src="assets/img/weather-models.png" alt="Left: test error of the four models. Right: actual and predicted hourly temperature for two weeks of the test period." loading="lazy"></a>
+<div class="links"><a href="projects/almaty-weather.html">Read the project →</a><a data-gh="almaty-weather/03_modeling.ipynb" href="almaty-weather/03_modeling.ipynb">Code</a><a href="almaty-weather/almaty_weather_cleaned_2024_2025.csv">Data</a></div>
+</article>
+<article class="project">
+<p class="meta">Independent project · 2026</p>
+<h2><a href="projects/diabetes.html" style="text-decoration:none">What Predicts Diabetes Progression? Linear, Ridge and Lasso Regression</a></h2>
+<div class="text"><p>With 442 patients and 10 baseline measurements, I compared ordinary least squares with Ridge and Lasso. All three predict equally well (R² ≈ 0.45), but strongly correlated cholesterol measures make the OLS coefficients unstable; Ridge and Lasso make them smaller and steadier.</p></div>
+<a class="shot" href="projects/diabetes.html" style="display:block"><img src="assets/img/diabetes.png" alt="Coefficients of the three models, in progression points per one standard deviation of each feature." loading="lazy"></a>
+<div class="links"><a href="projects/diabetes.html">Read the project →</a><a data-gh="diabetes-progression/diabetes_progression.ipynb" href="diabetes-progression/diabetes_progression.ipynb">Code</a><a href="diabetes-progression/diabetes.csv">Data</a></div>
+</article>
+<article class="project">
+<p class="meta">Independent project · 2026</p>
+<h2><a href="projects/breast-cancer.html" style="text-decoration:none">Diagnosing Breast Tumours with Penalized Logistic Regression</a></h2>
+<div class="text"><p>Can 30 cell measurements from a biopsy image tell malignant from benign tumours? An L1-penalized logistic regression classifies 96.5% of new tumours correctly using only 16 of the 30 measurements, and a lower threshold cuts missed cancers.</p></div>
+<a class="shot" href="projects/breast-cancer.html" style="display:block"><img src="assets/img/breast-cancer.png" alt="L1 coefficient path: features enter the model one by one as the penalty weakens; the dashed line marks C chosen by cross-validation." loading="lazy"></a>
+<div class="links"><a href="projects/breast-cancer.html">Read the project →</a><a data-gh="breast-cancer/breast_cancer.ipynb" href="breast-cancer/breast_cancer.ipynb">Code</a><a href="breast-cancer/breast_cancer.csv">Data</a></div>
+</article>
+
+</main>
+<footer><div class="wrap">© 2026 Vincent Thokozani Gonondo · <a href="mailto:vincent.gonondo2@gmail.com">vincent.gonondo2@gmail.com</a> · <a href="https://www.linkedin.com/in/vincent-thokozani-gonondo-5b2a883b7/">LinkedIn</a> · <a id="repo-link" href="https://github.com">Source on GitHub</a></div></footer>
+<script>
+// On GitHub Pages, point "View code" links at the notebook on github.com.
+(function () {
+  var m = location.hostname.match(/^([^.]+)\.github\.io$/);
+  if (!m) return;
+  var user = m[1];
+  var seg = location.pathname.split('/').filter(Boolean);
+  var repo = (seg.length && !/\.html$/.test(seg[0]) && seg[0] !== 'projects') ? seg[0] : user + '.github.io';
+  document.querySelectorAll('a[data-gh]').forEach(function (a) {
+    a.href = 'https://github.com/' + user + '/' + repo + '/blob/main/' + a.getAttribute('data-gh');
+  });
+  var r = document.getElementById('repo-link');
+  if (r) r.href = 'https://github.com/' + user + '/' + repo;
+})();
+</script>
+</body>
+</html>

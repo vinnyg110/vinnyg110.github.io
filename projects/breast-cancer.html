@@ -5,30 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Diagnosing Breast Tumours with Penalized Logistic Regression · Vincent Thokozani Gonondo</title>
 <meta name="description" content="Can cell measurements from a biopsy image separate malignant from benign tumours, and which ones matter?">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Libre+Baskerville&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
-<nav class="nav"><div class="wrap">
-<a class="brand" href="../index.html">Vincent Thokozani Gonondo</a>
-<ul>
-<li><a href="../index.html#about">About</a></li>
-<li class="hide-sm"><a href="../index.html#skills">Skills</a></li>
-<li><a href="../index.html#projects">Projects</a></li>
-<li><a href="../index.html#contact">Contact</a></li>
-</ul>
-</div></nav>
-<header class="project-hero"><div class="wrap">
-<a class="back" href="../index.html#projects">← All projects</a>
-<div class="tags" style="margin-top:18px"><span>Logistic regression</span><span>L1 / L2 penalties</span><span>Feature selection</span><span>Thresholds</span></div>
-<h1>Diagnosing Breast Tumours with Penalized Logistic Regression</h1>
-<p>Can cell measurements from a biopsy image separate malignant from benign tumours, and which ones matter?</p>
-<div class="actions">
-<a class="btn primary" data-gh="breast-cancer/breast_cancer.ipynb" href="../breast-cancer/breast_cancer.ipynb">View the code (notebook)</a>
-<a class="btn ghost" href="../breast-cancer/breast_cancer.csv">Download the data: breast_cancer.csv (120 KB)</a>
-</div>
+<header class="site-header"><div class="wrap">
+<a class="site-title" href="../index.html">Vincent Thokozani Gonondo</a>
+<nav class="site-nav"><ul><li><a href="../index.html">Home</a></li><li><a href="../projects.html" class=active>Projects</a></li><li><a href="../bio.html">Bio</a></li><li><a href="../cv.html">CV</a></li><li><a href="../contact.html">Contact</a></li></ul></nav>
 </div></header>
 <main class="wrap">
+<a class="back" href="../projects.html">← All projects</a>
+<div class="page-head" style="margin-top:20px;margin-bottom:0;border-bottom:none;padding-bottom:0">
+<p class="muted" style="font-size:0.88rem;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:12px">Independent project · 2026</p>
+<h1>Diagnosing Breast Tumours with Penalized Logistic Regression</h1>
+<p>Can cell measurements from a biopsy image separate malignant from benign tumours, and which ones matter?</p>
+<div class="links" style="margin-top:20px"><a data-gh="breast-cancer/breast_cancer.ipynb" href="../breast-cancer/breast_cancer.ipynb">View the code (notebook)</a><a href="../breast-cancer/breast_cancer.csv">Download the data: breast_cancer.csv (120 KB)</a></div>
+</div>
 <div class="facts"><div class="fact"><b>96.5%</b><span>test accuracy with L1</span></div><div class="fact"><b>0.997</b><span>ROC AUC</span></div><div class="fact"><b>16 of 30</b><span>features kept by L1</span></div><div class="fact"><b>4 → 1</b><span>missed cancers at threshold 0.3</span></div></div>
 <div class="content">
 <section><h2><span class="n">1</span>Question</h2><p>Can 30 measurements of cell nuclei, taken from an image of a fine-needle biopsy, tell a malignant tumour from a benign one, and which measurements matter? With 30 redundant features and only 569 tumours, I also asked how much L1 and L2 penalties help.</p></section>
@@ -45,10 +37,10 @@
 <section><h2><span class="n">4</span>Main result</h2><p>Without a penalty the coefficients explode (up to 237) and test accuracy is 93.7%. With an L1 penalty the model classifies <b>96.5%</b> of new tumours correctly (<b>ROC AUC 0.997</b>) using only <b>16 of the 30</b> measurements, led by nucleus size (radius) and shape (texture, concave points). Lowering the threshold to 0.3 cuts missed cancers in the test set from 4 to 1 with no extra false alarm.</p>
 <figure><img src="../assets/img/breast-cancer.png" alt="L1 coefficient path: features enter the model one by one as the penalty weakens; the dashed line marks C chosen by cross-validation." loading="lazy"><figcaption>L1 coefficient path: features enter the model one by one as the penalty weakens; the dashed line marks C chosen by cross-validation.</figcaption></figure><figure class="narrow"><img src="../assets/img/breast-cancer-confusion.png" alt="L1 model on 143 test tumours at threshold 0.3: one missed cancer and one false alarm." loading="lazy"><figcaption>L1 model on 143 test tumours at threshold 0.3: one missed cancer and one false alarm.</figcaption></figure></section>
 <section><h2><span class="n">5</span>What I learned</h2><div class="learned"><p>How much regularization matters depends on the ratio of data to features: it was irrelevant with 377,000 flights but essential with 426 training tumours and 30 redundant features. The classification threshold is a decision about costs, not a statistical default.</p></div></section>
-<p style="font-size:0.9rem">Independent project. Individual work. A statistics exercise, not a medical tool.</p>
+<p class="muted" style="font-size:0.9rem">Independent project. Individual work. A statistics exercise, not a medical tool.</p>
 </div>
 </main>
-<footer><div class="wrap">© 2026 Vincent Thokozani Gonondo · Built with HTML and CSS, hosted on GitHub Pages · <a id="repo-link" href="https://github.com">Source on GitHub</a></div></footer>
+<footer><div class="wrap">© 2026 Vincent Thokozani Gonondo · <a href="mailto:vincent.gonondo2@gmail.com">vincent.gonondo2@gmail.com</a> · <a href="https://www.linkedin.com/in/vincent-thokozani-gonondo-5b2a883b7/">LinkedIn</a> · <a id="repo-link" href="https://github.com">Source on GitHub</a></div></footer>
 <script>
 // On GitHub Pages, point "View code" links at the notebook on github.com.
 (function () {

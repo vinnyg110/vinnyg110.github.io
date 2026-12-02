@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact · Vincent Thokozani Gonondo</title>
+<meta name="description" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Libre+Baskerville&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="site-title" href="index.html">Vincent Thokozani Gonondo</a>
+<nav class="site-nav"><ul><li><a href="index.html">Home</a></li><li><a href="projects.html">Projects</a></li><li><a href="bio.html">Bio</a></li><li><a href="cv.html">CV</a></li><li><a href="contact.html" class=active>Contact</a></li></ul></nav>
+</div></header>
+<main class="wrap">
+<div class="page-head"><h1>Contact</h1>
+<p>I’m open to internships and junior roles in data analysis, analytics and logistics. The quickest way to reach me is by email.</p></div>
+<ul class="contact-list text">
+<li><span>Email</span><a href="mailto:vincent.gonondo2@gmail.com">vincent.gonondo2@gmail.com</a></li>
+<li><span>Phone</span><a href="tel:+77755288387">+7 775 528 8387</a></li>
+<li><span>LinkedIn</span><a href="https://www.linkedin.com/in/vincent-thokozani-gonondo-5b2a883b7/">linkedin.com/in/vincent-thokozani-gonondo</a></li>
+<li><span>Location</span>Almaty, Kazakhstan</li>
+<li><span>CV</span><a href="assets/Vincent_T_Gonondo_CV.pdf" download>Download (PDF)</a></li>
+</ul>
+</main>
+<footer><div class="wrap">© 2026 Vincent Thokozani Gonondo · <a href="mailto:vincent.gonondo2@gmail.com">vincent.gonondo2@gmail.com</a> · <a href="https://www.linkedin.com/in/vincent-thokozani-gonondo-5b2a883b7/">LinkedIn</a> · <a id="repo-link" href="https://github.com">Source on GitHub</a></div></footer>
+<script>
+// On GitHub Pages, point "View code" links at the notebook on github.com.
+(function () {
+  var m = location.hostname.match(/^([^.]+)\.github\.io$/);
+  if (!m) return;
+  var user = m[1];
+  var seg = location.pathname.split('/').filter(Boolean);
+  var repo = (seg.length && !/\.html$/.test(seg[0]) && seg[0] !== 'projects') ? seg[0] : user + '.github.io';
+  document.querySelectorAll('a[data-gh]').forEach(function (a) {
+    a.href = 'https://github.com/' + user + '/' + repo + '/blob/main/' + a.getAttribute('data-gh');
+  });
+  var r = document.getElementById('repo-link');
+  if (r) r.href = 'https://github.com/' + user + '/' + repo;
+})();
+</script>
+</body>
+</html>
