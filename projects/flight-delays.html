@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Predicting Flight Delays with Logistic Regression · Vincent Thokozani Gonondo</title>
+<meta name="description" content="Can we tell whether a US flight will be delayed using only its schedule?">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<nav class="nav"><div class="wrap">
+<a class="brand" href="../index.html">Vincent Thokozani Gonondo</a>
+<ul>
+<li><a href="../index.html#about">About</a></li>
+<li class="hide-sm"><a href="../index.html#skills">Skills</a></li>
+<li><a href="../index.html#projects">Projects</a></li>
+<li><a href="../index.html#contact">Contact</a></li>
+</ul>
+</div></nav>
+<header class="project-hero"><div class="wrap">
+<a class="back" href="../index.html#projects">← All projects</a>
+<div class="tags" style="margin-top:18px"><span>Logistic regression</span><span>Odds ratios</span><span>L2 regularization</span><span>539k rows</span></div>
+<h1>Predicting Flight Delays with Logistic Regression</h1>
+<p>Can we tell whether a US flight will be delayed using only its schedule?</p>
+<div class="actions">
+<a class="btn primary" data-gh="flight-delays/flight_delays.ipynb" href="../flight-delays/flight_delays.ipynb">View the code (notebook)</a>
+<a class="btn ghost" href="../flight-delays/airlines.csv">Download the data: airlines.csv (15 MB)</a>
+</div>
+</div></header>
+<main class="wrap">
+<div class="facts"><div class="fact"><b>63.9%</b><span>test accuracy (baseline 55.5%)</span></div><div class="fact"><b>0.686</b><span>ROC AUC</span></div><div class="fact"><b>+7%</b><span>odds of delay per hour later</span></div><div class="fact"><b>4×</b><span>odds for Southwest vs. reference airline</span></div></div>
+<div class="content">
+<section><h2><span class="n">1</span>Question</h2><p>Using only what is known when a flight is scheduled (airline, departure and arrival airport, day of the week, departure time and flight length), can we predict whether it will be delayed, and which of these factors matter most?</p></section>
+<section><h2><span class="n">2</span>Data</h2><ul>
+<li><b>Source:</b> OpenML dataset 1169 “airlines” (Bifet &amp; Ikonomovska), built from the American Statistical Association’s 2009 Data Expo flight records: <a href="https://www.openml.org/d/1169">openml.org/d/1169</a>. Downloaded 21 November 2026.</li>
+<li><b>One row</b> is one scheduled domestic US flight on one day.</li>
+<li><b>Size:</b> 539,383 rows and 8 variables: 6 features, a flight number (dropped as an identifier) and the target <code>Delay</code> (1 = delayed). 44.5% of flights were delayed.</li>
+<li><b>Cleaning:</b> 217,000 rows that looked like duplicates were kept, because they are the same flight on different weeks, often with different outcomes. After dummy coding, the model has 55 columns.</li>
+</ul></section>
+<section><h2><span class="n">3</span>Method</h2><ul>
+<li><b>Logistic regression</b>, because the target is yes/no and its coefficients become odds ratios that say how much each factor changes the odds of a delay.</li>
+<li>A <b>simple two-feature model</b> (departure hour and Southwest Airlines), with standard errors, z-tests and a prediction worked out by hand, then a <b>full model</b> with all features.</li>
+<li>70/30 stratified train/test split; features standardized on the training set only.</li>
+<li><b>L2 regularization</b> with C = 0.01, 1 and 100, plus a wider grid, and a comparison of classification thresholds 0.5, 0.4 and 0.3.</li>
+</ul></section>
+<section><h2><span class="n">4</span>Main result</h2><p>The full model is right on <b>63.9%</b> of test flights, against 55.5% for always predicting “not delayed” (ROC AUC 0.686). <b>Airline and departure time matter most:</b> each hour later raises the odds of delay by about 7%, and Southwest flights have 4 times the odds of the reference airline. Lowering the threshold to 0.4 catches 69% of delays instead of 47%, for 1.6 points of accuracy. With 377,000 training flights, regularization changes almost nothing.</p>
+<figure><img src="../assets/img/flight-delays.png" alt="Odds ratios from the full model, each holding all other features fixed (log scale; above 1 = more likely to be delayed)." loading="lazy"><figcaption>Odds ratios from the full model, each holding all other features fixed (log scale; above 1 = more likely to be delayed).</figcaption></figure></section>
+<section><h2><span class="n">5</span>What I learned</h2><div class="learned"><p>With hundreds of thousands of rows, the penalty is almost irrelevant and every effect is “significant”, so the size of an effect matters more than its p-value. A modest accuracy often points to missing information (weather, the aircraft’s previous flight) rather than a bad model. I also learned to check rows that look like duplicates before deleting them.</p></div></section>
+<p style="font-size:0.9rem">Course project: Homework 2, SDS 307 Modern Regression Analysis, SDU University, improved after feedback. Individual work.</p>
+</div>
+</main>
+<footer><div class="wrap">© 2026 Vincent Thokozani Gonondo · Built with HTML and CSS, hosted on GitHub Pages · <a id="repo-link" href="https://github.com">Source on GitHub</a></div></footer>
+<script>
+// On GitHub Pages, point "View code" links at the notebook on github.com.
+(function () {
+  var m = location.hostname.match(/^([^.]+)\.github\.io$/);
+  if (!m) return;
+  var user = m[1];
+  var seg = location.pathname.split('/').filter(Boolean);
+  var repo = (seg.length && !/\.html$/.test(seg[0]) && seg[0] !== 'projects') ? seg[0] : user + '.github.io';
+  document.querySelectorAll('a[data-gh]').forEach(function (a) {
+    a.href = 'https://github.com/' + user + '/' + repo + '/blob/main/' + a.getAttribute('data-gh');
+  });
+  var r = document.getElementById('repo-link');
+  if (r) r.href = 'https://github.com/' + user + '/' + repo;
+})();
+</script>
+</body>
+</html>
