@@ -106,3 +106,5 @@ footer a { color: var(--paper); }
   .nav ul li.hide-sm { display: none; }
   .hero { padding: 48px 0 56px; }
 }
+
+figure.narrow { max-width: 520px; }
